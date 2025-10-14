@@ -20,6 +20,8 @@ class PersonaModel:
 
 
     def cedula_existe(self, cedula):
+        if len(cedula) != 8 or not cedula.isdigit():
+            return False
         self.cursor.execute("SELECT 1 FROM personas WHERE cedula = %s", (cedula,))
         return self.cursor.fetchone() is not None # q significa esto? # si encuentra algo devuelve true, sino false
     
