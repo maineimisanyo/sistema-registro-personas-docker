@@ -22,7 +22,7 @@ from controllers.controlador import registrar, mostrar_persona
 
 def menu():
     while True:
-        print("\n-- MENÚ --")
+        print("\n     -- MENÚ --")
         print("1. Registrar usuario")
         print("2. Consultar personas")
         print("3. Modificar persona")

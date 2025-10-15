@@ -2,7 +2,7 @@ from pathlib import Path
 
 # Carpetas base del proyecto
 carpetas = [
-    "models",
+    "models",   
     "views",
     "controllers",
     "database"
@@ -13,13 +13,13 @@ for carpeta in carpetas:
     Path(carpeta).mkdir(exist_ok=True)
 
 # Crear archivos base
-Path("main.py").touch()
-Path("requirements.txt").touch()
+Path("main.py").touch()   # Archivo principal
+Path("requirements.txt").touch() # Archivo de dependencias
 
 # Archivos dentro de cada carpeta
-Path("models/persona.py").touch()
-Path("views/persona_view.py").touch()
-Path("controllers/persona_controller.py").touch()
-Path("database/db.py").touch()
+Path("models/persona.py").touch() # Modelo de datos
+Path("views/persona_view.py").touch() # Vista de datos
+Path("controllers/persona_controller.py").touch() # Controlador de datos
+Path("database/db.py").touch() # Archivo de conexión a la base de datos
 
 print("Estructura creada con éxito.")

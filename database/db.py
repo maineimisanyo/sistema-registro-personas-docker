@@ -1,5 +1,5 @@
 import psycopg2   # PostgreSQL adaptador para python
-import os
+
 # from sqlalchemy import create_engine
 
 def conectar():
@@ -21,8 +21,7 @@ if __name__ == "__main__":
     cursor.close()
     conn.close()
 
-# DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:postgres123@localhost:5432/mydb")
-# engine = create_engine(DATABASE_URL)
+
 # psycopg2  es una libreria para conectar python con PostgreSQL
 
 # un cursor es un objeto que permite ejecutar comandos SQL y manejar los resultados

@@ -7,7 +7,7 @@ from models.persona_model import PersonaModel
 def registrar():
     while True:
 
-        print("-- REGISTRAR --")
+        print("    -- REGISTRAR --")
         cedula = input("> Ingrese su cedula: ").strip()
         
         if not cedula.isdigit() or len(cedula)  != 8:           # validacion
@@ -22,27 +22,27 @@ def registrar():
         nombre = input("Ingrese su nombre \n").capitalize()
 
     # apellido
-    apellido = input("Ingrese su apellido: ").capitalize()
+    apellido = input("> Ingrese su apellido: ").capitalize()
     while not apellido.isalpha():
         print("> Apellido no valido. Solo se aceptan letras")
-        apellido = input("Ingrese su apellido: \n").capitalize()
+        apellido = input("> Ingrese su apellido: \n").capitalize()
 
     # edad
-    edad = input("Ingrese su edad: \n")
+    edad = input("> Ingrese su edad: \n")
     while not edad.isdigit() or int(edad) <= 0 or int(edad) > 100:
         print("> Edad no valida")
-        edad = input("Ingrese su edad: \n")
+        edad = input("> Ingrese su edad: \n")
 
-    persona = Persona(nombre, apellido, cedula, edad)
-    modelo = PersonaModel()
+    persona = Persona(nombre, apellido, cedula, edad) 
+    modelo = PersonaModel() # instancia del modelo para usar sus metodos
 
     if modelo.cedula_existe(persona.cedula):
         print("> Esta cedula ya esta registrada")
     else:
         modelo.guardar(persona)
-        print("Persona registrada con exito")
+        print("Persona registrada con exito!")
 
-    modelo.cerrar_conexion()        
+    modelo.cerrar_conexion()         
         
 #----------------------------------------------------------------------
 def mostrar_persona():
@@ -50,7 +50,7 @@ def mostrar_persona():
     personas = modelo.obtener_todas()
     
     while True:
-        print("\n-- CONSULTAR PERSONAS--")
+        print("\n  -- CONSULTAR PERSONAS --")
 
 
         print(f"\n> Total de personas registradas: {len(personas)}\n")
@@ -63,43 +63,43 @@ def mostrar_persona():
         try:
             opcion = int(input())
         except ValueError:
-            print("> Opcion no valida, solo numeros")
+            print("ERROR. Opcion no valida, solo numeros")
             continue
         
         if opcion <= 0 or opcion > 3:
-            print("> Opcion no valida, intente de nuevo")
+            print("ERROR. Opcion no valida, intente de nuevo")
             continue
         
         if opcion == 1:  # ver lista de personas
-            print("\n--  LISTA --")
+            print("\n      -- LISTA --")
 
             for p in personas:
-                print(f"{p[1]} {p[2]} | Cedula: {p[3]} | Edad: {p[4]}") 
+                print(f"{p[1]} {p[2]} | CÉDULA: {p[3]} | EDAD: {p[4]}") 
             continue
         
         elif opcion == 2:   # buscar persona por cedula
             while True:
                 cedula = input("> Ingrese la cedula a buscar: ").strip()
                 if not cedula.isdigit() or len(cedula) != 8:
-                    print("> Cantidad de numeros o caracteres invalidos en la cedula")
+                    print("\nERROR. Cantidad de numeros o caracteres invalidos en la cedula")
                     continue
                             
                 if not modelo.cedula_existe(cedula):   # si la cedula no existe
-                    print("> La cédula NO EXISTE en la base de datos")
+                    print("ERROR. La cédula NO EXISTE en la base de datos")
                     continue
                     
                 
                 modelo.cursor.execute("SELECT * FROM personas WHERE cedula = %s", (cedula,))
                 persona = modelo.cursor.fetchone()  # fetchone() obtiene una sola fila
 
-                print(f"\nResultado de la busqueda:\n{persona[1]} {persona[2]} | Cedula: {persona[3]} | Edad: {persona[4]}")
+                print(f"\n> Resultado de la busqueda:\n{persona[1]} {persona[2]} | Cedula: {persona[3]} | Edad: {persona[4]}")
                 break
             # persona es una tupla, accedo a los elementos por su indice
             # fetchone() devuelve una tupla con los datos de la fila
             # si no encuentra nada devuelve None
         
         elif opcion == 3:   # regresar al menu  
-            print("Regresando al menu...")
+            print("> Regresando al menu...")
             modelo.cerrar_conexion()
             break        
         
@@ -108,21 +108,25 @@ def mostrar_persona():
 
 def modificar_persona():
     modelo = PersonaModel()
-    personas = modelo.obtener_todas()
     
     while True:
-        print("\n-- MODIFICAR PERSONA --")
+        print("\n   -- MODIFICAR PERSONA --")
 
 
-        cedula = input("Ingrese la cédula de la persona a modificar: ").strip()
+        cedula = input("> Ingrese la cédula de la persona a modificar: ").strip()
         if not cedula.isdigit() or len(cedula) != 8:
-                        print("> Cantidad de numeros o caracteres invalidos en la cedula")
-                        cedula = input("Ingrese la cédula de la persona a modificar: ").strip()
+                        print("ERROR. Cantidad de numeros o caracteres invalidos en la cedula")
+                        cedula = input("> Ingrese la cédula de la persona a modificar: ").strip()
 
         if not modelo.cedula_existe(cedula):
             print("La cédula NO EXISTE en la base de datos")
             continue
         
+        modelo.cursor.execute("SELECT * FROM personas WHERE cedula = %s", (cedula,))
+        persona = modelo.cursor.fetchone()  # fetchone() obtiene una sola fila
+
+        print(f"\n> Persona encontrada:\n{persona[1]} {persona[2]} | Cedula: {persona[3]} | Edad: {persona[4]}")
+
         print("\n > Que desea modificar?")
         print("1. Nombre")
         print("2. Apellido")
@@ -134,19 +138,19 @@ def modificar_persona():
         try:
             opcion = int(input())
         except ValueError:
-            print("Opcion no valida, solo numeros")
+            print("ERROR. Opcion no valida, solo numeros")
             continue
 
         if opcion <= 0 or opcion > 5:
-            print("Opcion no valida, intente de nuevo")
+            print("ERROR. Opcion no valida, intente de nuevo")
             continue
 
         if opcion == 1:  # modificar nombre
             nuevo_nombre = input("> Ingrese el nuevo nombre: ").capitalize()
 
             while not nuevo_nombre.isalpha():
-                print("> Nombre no valido. Solo se aceptan letras")
-                nuevo_nombre = input("Ingrese su nombre \n").capitalize()
+                print("ERROR. Nombre no valido. Solo se aceptan letras")
+                nuevo_nombre = input("> Ingrese su nombre \n").capitalize()
             
             modelo.cursor.execute("UPDATE personas SET nombre = %s WHERE cedula = %s", (nuevo_nombre, cedula))
             modelo.conn.commit()
@@ -160,8 +164,8 @@ def modificar_persona():
             nuevo_apellido = input("> Ingrese el nuevo apellido: ").capitalize()
 
             while not nuevo_apellido.isalpha():
-                print("> Apellido no valido. Solo se aceptan letras")
-                nuevo_apellido = input("Ingrese su apellido \n").capitalize()
+                print("ERROR. Apellido no valido. Solo se aceptan letras")
+                nuevo_apellido = input("> Ingrese el nuevo apellido \n").capitalize()
 
             modelo.cursor.execute("UPDATE personas SET apellido = %s WHERE cedula = %s", (nuevo_apellido, cedula))
             modelo.conn.commit()
@@ -175,7 +179,7 @@ def modificar_persona():
             nueva_edad = input("> Ingrese la nueva edad: ")
             while not nueva_edad.isdigit() or int(nueva_edad) <= 0 or int(nueva_edad) > 100:
                     print("> Edad no valida")
-                    nueva_edad = input("Ingrese su edad: \n")
+                    nueva_edad = input("> Ingrese la nueva edad: \n")
 
             modelo.cursor.execute("UPDATE personas SET edad = %s WHERE cedula = %s", (nueva_edad, cedula))
             modelo.conn.commit()
@@ -187,32 +191,34 @@ def modificar_persona():
         
         elif opcion == 4:   # modificar todo
             while True:
+                #NOMBRE
                 nuevo_nombre = input("> Ingrese el nuevo nombre: ").capitalize()
                 while not nuevo_nombre.isalpha():
-                    print("> Nombre no valido. Solo se aceptan letras")
+                    print("ERROR. Nombre no valido. Solo se aceptan letras")
                     continue
 
-                
+                #APELLIDO
                 nuevo_apellido = input("> Ingrese el nuevo apellido: ").capitalize()
                 while not nuevo_apellido.isalpha():
-                    print("> Nombre no valido. Solo se aceptan letras")
+                    print("> ERROR. Apellido no valido. Solo se aceptan letras")
                     continue
 
+                #EDAD    
                 nueva_edad = input("> Ingrese la nueva edad: ")
                 while not nueva_edad.isdigit() or int(nueva_edad) <= 0 or int(nueva_edad) > 100:
-                        print("> Edad no valida")
+                        print("> ERROR. Edad no valida")
                         nueva_edad = input("> Ingrese la nueva edad: \n")
                         continue
                 modelo.cursor.execute("UPDATE personas SET nombre = %s, apellido = %s, edad = %s WHERE cedula = %s",
                 (nuevo_nombre, nuevo_apellido, nueva_edad, cedula))
                 modelo.conn.commit()
 
-                print("Persona modificada exitosamente!")
-                print("Regresando al menu...")
+                print("> Persona modificada exitosamente!")
+                print("> Regresando al menu...")
                 break
             break
         elif opcion == 5:   # regresar al menu
-            print("Regresando al menu...")
+            print("> Regresando al menu...")
             break
         
 #----------------------------------------------------------------------
@@ -231,7 +237,7 @@ def eliminar_persona():
         confirmacion = input(f"> ¿Esta seguro que desea eliminar la persona con cedula {cedula}? (s/n): ").strip().lower()
         
         if confirmacion == 's':
-            modelo.cursor.execute("DELETE FROM personas WHERE cedula = %s", (cedula,))
+            modelo.cursor.execute("DELETE FROM personas WHERE cedula = %s", (cedula,)) # se coloca coma al final para que lo tome como una tupla
             modelo.conn.commit()
             print("> Persona eliminada exitosamente")
             break
@@ -239,5 +245,5 @@ def eliminar_persona():
             print("> Eliminacion cancelada")
             break
         else:
-            print("> Opcion no valida, intente de nuevo")
+            print("ERROR. Opcion no valida, intente de nuevo")
             continue
