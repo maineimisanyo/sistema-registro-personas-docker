@@ -7,11 +7,11 @@ from models.persona_model import PersonaModel
 def registrar():
     while True:
 
-        print("    -- REGISTRAR --")
-        cedula = input("> Ingrese su cedula: ").strip()
+        print("\n    -- REGISTRAR --")
+        cedula = input("\n> Ingrese su cedula: ").strip()
         
         if not cedula.isdigit() or len(cedula)  != 8:           # validacion
-            print("> Cantidad de numeros invalida en la cedula")
+            print("> Cantidad de numeros o caracteres invalidos en la cedula")
             continue
         break
 
@@ -58,7 +58,7 @@ def mostrar_persona():
         print("1. Ver lista de personas")
         print("2. Buscar persona por cedula")
         print("3. Regresar al menu")
-        print("> Ingrese una opcion:")
+        print("\n> Ingrese una opcion:")
 
         try:
             opcion = int(input())
@@ -80,6 +80,7 @@ def mostrar_persona():
         elif opcion == 2:   # buscar persona por cedula
             while True:
                 cedula = input("> Ingrese la cedula a buscar: ").strip()
+                #validacion
                 if not cedula.isdigit() or len(cedula) != 8:
                     print("\nERROR. Cantidad de numeros o caracteres invalidos en la cedula")
                     continue
@@ -112,11 +113,12 @@ def modificar_persona():
     while True:
         print("\n   -- MODIFICAR PERSONA --")
 
-
+        
         cedula = input("> Ingrese la cédula de la persona a modificar: ").strip()
+        #validacion
         if not cedula.isdigit() or len(cedula) != 8:
                         print("ERROR. Cantidad de numeros o caracteres invalidos en la cedula")
-                        cedula = input("> Ingrese la cédula de la persona a modificar: ").strip()
+                        cedula = input("> Ingrese la cedula de la persona a modificar: ").strip()
 
         if not modelo.cedula_existe(cedula):
             print("La cédula NO EXISTE en la base de datos")
@@ -133,7 +135,7 @@ def modificar_persona():
         print("3. Edad")
         print("4. Modificar todo")
         print("5. Regresar al menu")
-        print("Ingrese una opcion:")
+        print("\n> Ingrese una opcion:")
 
         try:
             opcion = int(input())
@@ -228,11 +230,12 @@ def eliminar_persona():
     while True:
         print("\n-- ELIMINAR PERSONA --")
 
-        cedula = input("> Ingrese la cedula de la persona a eliminar: ").strip()
-
+        cedula = input("\n> Ingrese la cedula de la persona a eliminar: ").strip()
+        #validacion
+        
         if not modelo.cedula_existe(cedula):
-            print("> La cedula NO EXISTE en la base de datos")
-            return
+            print("> La cedula NO EXISTE en la base de datos \n> O ha ingresado valores invalidos")
+            break
 
         confirmacion = input(f"> ¿Esta seguro que desea eliminar la persona con cedula {cedula}? (s/n): ").strip().lower()
         

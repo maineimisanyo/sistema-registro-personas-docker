@@ -5,16 +5,16 @@ import psycopg2   # PostgreSQL adaptador para python
 def conectar():
     try:
         conn = psycopg2.connect(
-        dbname="registro_usuarios",
-        user="postgres",
-        password="1234",
+        dbname="personas_db",
+        user="maineimisanyo",
+        password="123456",
         host="localhost",
         port="5432"
     )
         return conn, conn.cursor()
     except Exception as e:
         print(f" Error al conectar: {e}") 
-
+        return None
 if __name__ == "__main__":
     conn, cursor = conectar()
     print("Conexión exitosa")
