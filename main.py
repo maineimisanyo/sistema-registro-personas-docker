@@ -52,6 +52,7 @@ def menu():
             eliminar_persona()
         elif opcion == 5: 
             print("> Saliendo del sistema...")
+            modelo.cerrar_conexion()
             break
         else:
             print("> Opcion no valida, intente de nuevo")
