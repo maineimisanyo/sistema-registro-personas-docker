@@ -1,0 +1,65 @@
+# Sistema de Registro de Personas
+
+Este proyecto es una aplicación en Python que permite registrar, modificar, eliminar y consultar personas en una base de datos PostgreSQL. Ideal para aprender sobre bases de datos, modelos y conexión con Python.
+
+## Requisitos
+
+- Python 3.8 o superior
+- PostgreSQL instalado y corriendo
+- Acceso a un usuario de PostgreSQL con permisos para crear bases y tablas
+
+## Instalación
+
+### 1. Clona el repositorio
+```bash
+git clone https://github.com/tu_usuario/sistema-registro-personas.git
+cd sistema-registro-personas
+```
+
+### 2. Crea y activa un entorno virtual
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+**Nota:** Si `source` no funciona, prueba con:
+```bash
+. venv/bin/activate
+```
+
+### 3. Instala las dependencias
+```bash
+pip install -r requirements.txt
+```
+
+## Configuración de la Base de Datos
+
+### 1. Asegúrate que PostgreSQL esté corriendo
+```bash
+sudo service postgresql start
+```
+
+### 2. Crea el usuario y la base de datos (opcional)
+
+Puedes hacer esto desde psql como usuario postgres:
+```bash
+sudo -u postgres psql
+```
+
+Luego ejecuta:
+```sql
+CREATE USER maineimisanyo WITH PASSWORD 'clave_segura';
+CREATE DATABASE personas_db OWNER maineimisanyo;
+```
+
+### 3. Ejecuta el script de configuración
+```bash
+python setup_db.py
+```
+
+Esto creará la tabla 'personas' si no existe.
+
+## Ejecución
+```bash
+python main.py
+```
