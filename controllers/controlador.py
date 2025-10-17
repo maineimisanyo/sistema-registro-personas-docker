@@ -1,12 +1,11 @@
 from models.persona import Persona
 from models.persona_model import PersonaModel
-
+from helpers import limpiar_terminal
 # Todo esto son las funciones q manejan la logica de los modulos del programa
 # y se comunican con los modelos y las vistas
 
 def registrar():
     while True:
-
         print("\n    -- REGISTRAR --")
         cedula = input("\n> Ingrese su cedula: ").strip()
         
@@ -16,10 +15,10 @@ def registrar():
         break
 
     # nombre
-    nombre = input("Ingrese su nombre: ").capitalize()
+    nombre = input("> Ingrese su nombre: ").capitalize()
     while not nombre.isalpha():
         print("> Nombre no valido. Solo se aceptan letras")
-        nombre = input("Ingrese su nombre \n").capitalize()
+        nombre = input("> Ingrese su nombre \n").capitalize()
 
     # apellido
     apellido = input("> Ingrese su apellido: ").capitalize()
@@ -28,7 +27,7 @@ def registrar():
         apellido = input("> Ingrese su apellido: \n").capitalize()
 
     # edad
-    edad = input("> Ingrese su edad: \n")
+    edad = input("> Ingrese su edad: ")
     while not edad.isdigit() or int(edad) <= 0 or int(edad) > 100:
         print("> Edad no valida")
         edad = input("> Ingrese su edad: \n")
@@ -37,10 +36,12 @@ def registrar():
     modelo = PersonaModel() # instancia del modelo para usar sus metodos
 
     if modelo.cedula_existe(persona.cedula):
+        limpiar_terminal()
         print("> Esta cedula ya esta registrada")
     else:
+        limpiar_terminal()
         modelo.guardar(persona)
-        print("Persona registrada con exito!")
+        print("> Persona registrada con exito!")
 
     modelo.cerrar_conexion()         
         
@@ -50,6 +51,7 @@ def mostrar_persona():
     personas = modelo.obtener_todas()
     
     while True:
+        
         print("\n  -- CONSULTAR PERSONAS --")
 
 
@@ -71,10 +73,14 @@ def mostrar_persona():
             continue
         
         if opcion == 1:  # ver lista de personas
+            limpiar_terminal()
             print("\n      -- LISTA --")
 
             for p in personas:
                 print(f"{p[1]} {p[2]} | CÉDULA: {p[3]} | EDAD: {p[4]}") 
+            
+            input("\n> Presiona ENTER para continuar...")
+            limpiar_terminal()
             continue
         
         elif opcion == 2:   # buscar persona por cedula
@@ -86,6 +92,7 @@ def mostrar_persona():
                     continue
                             
                 if not modelo.cedula_existe(cedula):   # si la cedula no existe
+                    limpiar_terminal()
                     print("ERROR. La cédula NO EXISTE en la base de datos")
                     continue
                     
@@ -100,6 +107,7 @@ def mostrar_persona():
             # si no encuentra nada devuelve None
         
         elif opcion == 3:   # regresar al menu  
+            limpiar_terminal()
             print("> Regresando al menu...")
             modelo.cerrar_conexion()
             break        
@@ -121,6 +129,7 @@ def modificar_persona():
                         cedula = input("> Ingrese la cedula de la persona a modificar: ").strip()
 
         if not modelo.cedula_existe(cedula):
+            limpiar_terminal()
             print("La cédula NO EXISTE en la base de datos")
             continue
         
@@ -140,10 +149,12 @@ def modificar_persona():
         try:
             opcion = int(input())
         except ValueError:
+            limpiar_terminal()
             print("ERROR. Opcion no valida, solo numeros")
             continue
 
         if opcion <= 0 or opcion > 5:
+            limpiar_terminal()
             print("ERROR. Opcion no valida, intente de nuevo")
             continue
 
@@ -157,6 +168,7 @@ def modificar_persona():
             modelo.cursor.execute("UPDATE personas SET nombre = %s WHERE cedula = %s", (nuevo_nombre, cedula))
             modelo.conn.commit()
 
+            limpiar_terminal()
             print("> Nombre modificado exitosamente!")
             print("> Regresando al menu...")
             break
@@ -171,7 +183,8 @@ def modificar_persona():
 
             modelo.cursor.execute("UPDATE personas SET apellido = %s WHERE cedula = %s", (nuevo_apellido, cedula))
             modelo.conn.commit()
-
+            
+            limpiar_terminal()
             print("> Apellido modificado exitosamente!")
             print("> Regresando al menu...")
             break
@@ -186,6 +199,7 @@ def modificar_persona():
             modelo.cursor.execute("UPDATE personas SET edad = %s WHERE cedula = %s", (nueva_edad, cedula))
             modelo.conn.commit()
 
+            limpiar_terminal()
             print("> Edad modificada exitosamente!")
             print("> Regresando al menu...")
             break
@@ -215,11 +229,13 @@ def modificar_persona():
                 (nuevo_nombre, nuevo_apellido, nueva_edad, cedula))
                 modelo.conn.commit()
 
+                limpiar_terminal()
                 print("> Persona modificada exitosamente!")
                 print("> Regresando al menu...")
                 break
             break
         elif opcion == 5:   # regresar al menu
+            limpiar_terminal()
             print("> Regresando al menu...")
             break
         
@@ -234,6 +250,7 @@ def eliminar_persona():
         #validacion
         
         if not modelo.cedula_existe(cedula):
+            limpiar_terminal()
             print("> La cedula NO EXISTE en la base de datos \n> O ha ingresado valores invalidos")
             break
 
@@ -242,11 +259,16 @@ def eliminar_persona():
         if confirmacion == 's':
             modelo.cursor.execute("DELETE FROM personas WHERE cedula = %s", (cedula,)) # se coloca coma al final para que lo tome como una tupla
             modelo.conn.commit()
+            limpiar_terminal()
             print("> Persona eliminada exitosamente")
             break
+        
         elif confirmacion == 'n':
+            limpiar_terminal()
             print("> Eliminacion cancelada")
             break
+        
         else:
+            limpiar_terminal()
             print("ERROR. Opcion no valida, intente de nuevo")
             continue
