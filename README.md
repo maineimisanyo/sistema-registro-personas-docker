@@ -1,6 +1,6 @@
 # Sistema de Registro de Personas
 
-Este proyecto es una aplicación en Python que permite registrar, modificar, eliminar y consultar personas en una base de datos PostgreSQL. Ideal para aprender sobre bases de datos, modelos y conexión con Python.
+Este proyecto es una aplicación en Python que permite registrar, modificar, eliminar y consultar personas en una base de datos PostgreSQL para aprender sobre bases de datos, modelos y conexión con Python.
 
 ## Requisitos
 
@@ -51,13 +51,22 @@ Luego ejecuta:
 CREATE USER maineimisanyo WITH PASSWORD 'clave_segura';
 CREATE DATABASE personas_db OWNER maineimisanyo;
 ```
+### 3. Configuración del usuario en el código
+
+Este sistema usa por defecto el usuario `maineimisanyo` para conectarse a PostgreSQL.  
+Si no existe en tu sistema, puedes crearlo con:
+
+```bash
+createuser -P maineimisanyo
+```
+
 
 ### 3. Ejecuta el script de configuración
 ```bash
 python setup_db.py
 ```
 
-Esto creará la tabla 'personas' si no existe.
+Este script asume que la base de datos ya se creó y se encargará de crear la tabla 'personas' si es que no existe.
 
 ## Ejecución
 ```bash

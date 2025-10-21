@@ -5,9 +5,9 @@ import psycopg2   # PostgreSQL adaptador para python
 def conectar():
     try:
         conn = psycopg2.connect(
-        dbname="personas_db",
-        user="maineimisanyo",
-        password="123456",
+        dbname="personas_db",  # cambiar por su base de datos
+        user="maineimisanyo",  # cambiar por su usuario de postgres
+        password="123456",  # cambiar por su contraseña de postgres
         host="localhost",
         port="5432"
     )

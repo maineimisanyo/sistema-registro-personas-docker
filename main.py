@@ -7,20 +7,6 @@ from helpers import limpiar_terminal
 persona = Persona("Juan", "Perez", "12345678", 30)
 modelo = PersonaModel()
 
-#if modelo.cedula_existe(persona.cedula): 
-#    print("La cédula ya existe en la base de datos.")
-
-#else:
-#    modelo.guardar(persona)
-#    print("Persona guardada exitosamente.")
-
-#for person in modelo.obtener_todas():
-#    print(person)
-
-#modelo.cerrar_conexion
-
-
-
 def menu():
     limpiar_terminal()
     while True:
