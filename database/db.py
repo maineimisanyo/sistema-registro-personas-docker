@@ -7,7 +7,7 @@ def conectar():
         conn = psycopg2.connect(
         dbname="personas_db",  # cambiar por su base de datos
         user="maineimisanyo",  # cambiar por su usuario de postgres
-        password="123456",  # cambiar por su contraseña de postgres
+        password="db1234",  # cambiar por su contraseña de postgres
         host="localhost",
         port="5432"
     )

@@ -22,7 +22,7 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-**Nota:** Si `source` no funciona, prueba con:
+**Nota:** Si `source` no funciona, prueba cambiandolo por un '.':
 ```bash
 . venv/bin/activate
 ```
@@ -32,7 +32,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Configuración de la Base de Datos
+## Configuración de la Base de datos
 
 ### 1. Asegúrate que PostgreSQL esté corriendo
 ```bash
@@ -48,9 +48,11 @@ sudo -u postgres psql
 
 Luego ejecuta:
 ```sql
-CREATE USER maineimisanyo WITH PASSWORD 'clave_segura';
+CREATE USER maineimisanyo WITH PASSWORD 'db1234';
 CREATE DATABASE personas_db OWNER maineimisanyo;
 ```
+Estos datos pueden ser modificados al gusto, solo tendrian que cambiarse en el archivo db.py, ya que deben coincidir
+
 ### 3. Configuración del usuario en el código
 
 Este sistema usa por defecto el usuario `maineimisanyo` para conectarse a PostgreSQL.  
