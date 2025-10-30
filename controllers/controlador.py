@@ -131,7 +131,7 @@ def modificar_persona():
         if not modelo.cedula_existe(cedula):
             limpiar_terminal()
             print("La cédula NO EXISTE en la base de datos")
-            continue
+            break
         
         modelo.cursor.execute("SELECT * FROM personas WHERE cedula = %s", (cedula,))
         persona = modelo.cursor.fetchone()  # fetchone() obtiene una sola fila

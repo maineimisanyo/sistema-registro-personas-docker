@@ -15,7 +15,7 @@ def conectar():
     except Exception as e:
         print(f" Error al conectar: {e}") 
         return None
-if __name__ == "__main__":
+if __name__ == "__main__": # si se ejecuta directamente este archivo, se prueba la conexión
     conn, cursor = conectar()
     print("Conexión exitosa")
     cursor.close()
