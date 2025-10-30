@@ -12,6 +12,7 @@ def conectar():
         port="5432"
     )
         return conn, conn.cursor()
+    
     except Exception as e:
         print(f" Error al conectar: {e}") 
         return None
