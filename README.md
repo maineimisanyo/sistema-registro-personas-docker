@@ -1,76 +1,103 @@
-# Sistema de Registro de Personas
+# Sistema de Registro de Personas (Dockerizado)
 
-Este proyecto es una aplicación en Python que permite registrar, modificar, eliminar y consultar personas en una base de datos PostgreSQL para aprender sobre bases de datos, modelos y conexión con Python.
+Este proyecto es una aplicación en Python que permite registrar, modificar, eliminar y consultar personas en una base de datos PostgreSQL. Está dockerizado para facilitar su despliegue, portabilidad y aprendizaje sobre arquitectura Modelo-Vista-Controlador (MVC), conexión a bases de datos y contenedores.
 
 ## Requisitos
 
-- Python 3.8 o superior
-- PostgreSQL instalado y corriendo
-- Acceso a un usuario de PostgreSQL con permisos para crear bases y tablas
+- Docker instalado
+- Docker Compose instalado
+- Acceso al terminal o consola
 
-## Instalación
+## Instalación y ejecucion con Docker
 
 ### 1. Clona el repositorio
 ```bash
-git clone https://github.com/tu_usuario/sistema-registro-personas.git
-cd sistema-registro-personas
+git clone https://github.com/maineimisanyo/sistema-registro-personas-docker.git
+cd registro_personas_docker
 ```
 
-### 2. Crea y activa un entorno virtual
+### 2. Crea el archivo .env
+Este archivo define las variables de entorno para la base de datos:
+```Env
+POSTGRES_DB=personas_db
+POSTGRES_USER=maineimisanyo
+POSTGRES_PASSWORD=db1234
+```
+
+
+### 3. Revisa o crea los siguientes archivos
+-Dockerfile
+
+```Dockerfile
+FROM python:3.11
+
+WORKDIR /app
+
+COPY . /app/
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+CMD ["python", "setup_db.py", "main.py"]
+
+```
+
+-docker-compose.yml
+Orquesta los servicios de la app y la base de datos:
+
+```Yaml
+services:
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    depends_on:
+      - db
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - .:/app
+    command: python setup_db.py && python main.py
+
+volumes:
+  pgdata:
+
+```
+
+### 4. Construye y ejecuta los contenedores
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+sudo docker-compose up --build
 ```
+Esto compila la imagen de tu app, levanta la base de datos, crea la tabla personas si no existe, y lanza el sistema
 
-**Nota:** Si `source` no funciona, prueba cambiandolo por un '.':
-```bash
-. venv/bin/activate
-```
+### Interaccion con el sistema
 
-### 3. Instala las dependencias
-```bash
-pip install -r requirements.txt
-```
-
-## Configuración de la Base de datos
-
-### 1. Asegúrate que PostgreSQL esté corriendo
-```bash
-sudo service postgresql start
-```
-
-### 2. Crea el usuario y la base de datos (opcional)
-
-Puedes hacer esto desde psql como usuario postgres:
-```bash
-sudo -u postgres psql
-```
-
-Luego ejecuta:
-```sql
-CREATE USER maineimisanyo WITH PASSWORD 'db1234';
-CREATE DATABASE personas_db OWNER maineimisanyo;
-```
-Estos datos pueden ser modificados al gusto, solo tendrian que cambiarse en el archivo db.py, ya que deben coincidir
-
-### 3. Configuración del usuario en el código
-
-Este sistema usa por defecto el usuario `maineimisanyo` para conectarse a PostgreSQL.  
-Si no existe en tu sistema, puedes crearlo con:
+Tu app usa input() para recibir opciones desde consola. Para interactuar con ella:
 
 ```bash
-createuser -P maineimisanyo
+sudo docker-compose run app python main.py
 ```
 
+### Apagar el sistema
 
-### 3. Ejecuta el script de configuración
 ```bash
-python setup_db.py
+docker-compose down
 ```
 
-Este script asume que la base de datos ya se creó y se encargará de crear la tabla 'personas' si es que no existe.
+Detiene y elimina los contenedores 
+Los datos se conservan gracias al volumen 'pgdata'
 
-## Ejecución
-```bash
-python main.py
-```
+***Notas adicionales***
+Si el puerto 5432 está ocupado, puedes cambiarlo en docker-compose.yml a "5433:5432" y actualizar tu código si accedes desde fuera del contenedor.
+
+El script setup_db.py se ejecuta automáticamente al iniciar el contenedor de la app. Puedes modificarlo para agregar más tablas o datos iniciales.

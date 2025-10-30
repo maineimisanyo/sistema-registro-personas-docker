@@ -1,15 +1,19 @@
 import psycopg2   # PostgreSQL adaptador para python
+from dotenv import load_dotenv  # cargar variables de entorno
+import os
+
+load_dotenv()  # cargar variables de entorno desde el archivo .env
 
 # from sqlalchemy import create_engine
 
 def conectar():
     try:
         conn = psycopg2.connect(
-        dbname="personas_db",  # cambiar por su base de datos
-        user="maineimisanyo",  # cambiar por su usuario de postgres
-        password="db1234",  # cambiar por su contraseña de postgres
-        host="localhost",
-        port="5432"
+            dbname=os.getenv("POSTGRES_DB"),  # cambiar por su base de datos
+            user=os.getenv("POSTGRES_USER"),  # cambiar por su usuario de postgres
+            password=os.getenv("POSTGRES_PASSWORD"),  # cambiar por su contraseña de postgres
+            host="db",  #nombre del servicio en docker-compose
+            port="5432"
     )
         return conn, conn.cursor()
     
