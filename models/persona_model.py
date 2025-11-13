@@ -4,7 +4,7 @@ import psycopg2.errors
 class PersonaModel:
     def __init__(self):   # constructor que recibe la conexion y el cursor
         
-        self.conn, self.cursor = conectar() # extrae o desempaqueta lo q devuelve la funcion conectar()
+        self.conn, self.cursor = conectar()
 
     def guardar(self, persona):     # guardar persona en la base de datos
         try:
